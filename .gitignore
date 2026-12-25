@@ -1,0 +1,4 @@
+# Rust build artifacts
+/target/
+/wirer-prototype/src-tauri/target/
+/wirer-prototype/src-tauri/gen/

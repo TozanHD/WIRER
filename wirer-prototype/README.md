@@ -1,36 +1,32 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# WIRER Prototype
 
-## Getting Started
+Next.js（静的エクスポート）+ Tauri v2 + 純 Rust コア（`../crates/wirer-core`）の構成です。
 
-First, run the development server:
+## Getting Started (Web Preview)
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+通常ブラウザで開いた場合は、軽量フォールバックで動作します。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Running as a Desktop App (Tauri v2)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Rust ツールチェーンと Tauri v2 の OS 依存ライブラリ（Linux は WebKitGTK 等）および Tauri CLI を準備してから実行します。
 
-## Learn More
+```bash
+npm install -D @tauri-apps/cli
+npx tauri dev
+# リリースビルド
+npx tauri build
+```
 
-To learn more about Next.js, take a look at the following resources:
+> 配布前にアプリアイコンを用意する場合は `npx tauri icon <path-to-png>` を実行してください。
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Scripts
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `npm run dev` — Next.js 開発サーバー起動
+- `npm run test:core` — `crates/wirer-core` の Rust ユニットテスト実行
+- `npm run build` — 静的エクスポート（`out/`）生成
+- `npm run lint` — ESLint 実行
