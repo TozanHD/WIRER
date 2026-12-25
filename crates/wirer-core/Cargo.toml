@@ -1,0 +1,8 @@
+[package]
+name = "wirer-core"
+version = "0.1.0"
+edition = "2021"
+description = "Core signal integrity analysis library for WIRER (UI-agnostic)"
+
+[lib]
+crate-type = ["rlib"]

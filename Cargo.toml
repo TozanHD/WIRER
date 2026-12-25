@@ -1,0 +1,10 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/wirer-core",
+]
+# Tauri v2 desktop wrapper depends on OS WebView libraries (e.g. WebKitGTK on Linux),
+# so it is kept out of the default workspace members to keep `cargo test` lightweight.
+exclude = [
+    "wirer-prototype/src-tauri",
+]

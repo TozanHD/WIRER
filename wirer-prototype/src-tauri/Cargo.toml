@@ -1,0 +1,16 @@
+[package]
+name = "wirer-desktop"
+version = "0.1.0"
+edition = "2021"
+description = "Tauri v2 desktop shell for WIRER"
+
+[lib]
+name = "wirer_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+wirer-core = { path = "../../crates/wirer-core" }
